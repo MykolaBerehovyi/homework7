@@ -1,0 +1,149 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: repeating-linear-gradient(45deg, red, red 20px, green 20px, green 40px);
+    font-family: "Comic Sans MS";
+    min-height: 200vh;
+}
+
+header {
+    background: purple;
+    border: 5px solid gold;
+    padding: 20px;
+    margin: 20px;
+}
+
+h1 {
+    color: yellow;
+    text-shadow: 3px 3px 0 black;
+}
+
+.float {
+    width: 150px;
+    height: 150px;
+    background: cyan;
+    float: left;
+    margin: 15px;
+    border: 3px dashed red;
+    padding: 10px;
+}
+
+.sticky {
+    position: sticky;
+    top: 0;
+    background: orange;
+    padding: 10px;
+    text-align: center;
+    z-index: 100;
+}
+
+.fixed {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    background: magenta;
+    padding: 10px;
+    writing-mode: vertical-rl;
+}
+
+.relative {
+    position: relative;
+    background: green;
+    margin: 40px;
+    padding: 30px;
+    border: 3px solid black;
+}
+
+.absolute {
+    position: absolute;
+    bottom: -15px;
+    right: -15px;
+    background: black;
+    color: white;
+    padding: 5px;
+}
+
+.flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap-reverse;
+    gap: 10px;
+    background: pink;
+    padding: 15px;
+    margin: 20px;
+}
+
+.flex div {
+    background: orange;
+    padding: 20px;
+    flex-grow: 1;
+    text-align: center;
+}
+
+.flex div:nth-child(odd) {
+    flex-grow: 3;
+    background: lime;
+}
+
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 20px;
+}
+
+.gallery div {
+    width: 80px;
+    height: 80px;
+    background: gray;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+}
+
+.gallery div:nth-child(2n) {
+    background: orange;
+}
+
+.gallery div:nth-child(3n) {
+    background: blue;
+    border-radius: 20px;
+}
+
+.gallery div:hover {
+    background: red;
+    transform: scale(1.2);
+}
+
+@media (max-width: 800px) {
+    body {
+        background: repeating-linear-gradient(0deg, magenta, magenta 20px, cyan 20px, cyan 40px);
+    }
+    .float {
+        float: none;
+        width: 90%;
+        margin: 10px auto;
+    }
+    .flex {
+        flex-direction: column;
+    }
+    .gallery div {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+@media (max-width: 500px) {
+    .sticky {
+        position: static;
+    }
+    .flex div {
+        width: 100%;
+    }
+}
